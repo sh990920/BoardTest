@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.board.mapper.BoardMapper">
+
+    <resultMap id="BoardResultMap" type="com.board.domain.Board">
+        <id     property="id"        column="id"/>
+        <result property="title"     column="title"/>
+        <result property="content"   column="content"/>
+        <result property="writer"    column="writer"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="BoardResultMap">
+        SELECT *
+        FROM board
+        ORDER BY id DESC
+    </select>
+
+    <select id="findOne" parameterType="int" resultMap="BoardResultMap">
+        SELECT * FROM board WHERE id=#{id}
+    </select>
+
+    <insert id="create" parameterType="com.board.domain.Board">
+        INSERT INTO board (title, content, writer, created_at) VALUES (#{title}, #{content}, #{writer}, NOW())
+    </insert>
+
+    <delete id="delete" parameterType="int">
+        DELETE FROM board WHERE id=#{id}
+    </delete>
+
+    <update id="update" parameterType="com.board.domain.Board">
+        UPDATE board SET title=#{title}, content=#{content}, writer=#{writer}, created_at=NOW() WHERE id=#{id}
+    </update>
+
+</mapper>
